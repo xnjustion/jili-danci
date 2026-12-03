@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>猜词 · 三级词汇 Lexicon</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d6b5a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23fbfbf6' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/games.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 5.5h9.5a3 3 0 0 1 3 3v10" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      <path d="M20 8.5H10.5a3 3 0 0 0-3 3v7" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      <path d="M9 4v16" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+    </svg>
+    <span class="brand-name">三级词汇</span>
+    <span class="brand-sub">LEXICON</span>
+  </a>
+  <nav class="mainnav">
+    <a href="index.html">总览</a>
+    <a href="words.html">背单词</a>
+    <a href="reader.html">精读</a>
+    <a href="game.html">词战</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="streak" id="streakBadge">连续 <b>0</b> 天</span>
+  </div>
+</header>
+
+<main class="game-shell">
+  <nav class="game-switch" aria-label="游戏切换">
+    <a href="game.html"><span>01</span>词战</a>
+    <a href="game-wordle.html" class="is-current" aria-current="page"><span>02</span>猜词</a>
+    <a href="game-match.html"><span>03</span>配对</a>
+    <a href="game-spell.html"><span>04</span>拼词</a>
+    <a href="game-type.html"><span>05</span>打字</a>
+  </nav>
+
+  <div class="game-head">
+    <div>
+      <h1 class="game-title">五字母猜词 <span>WORDLE</span></h1>
+      <p class="game-sub">上面给的是目标词的中文意思，你要在六次机会里拼出那个英文词。绿色是位置也对，橙色是字母在词里但位置不对，灰色是这个字母不在词里。</p>
+    </div>
+    <div class="game-stats">
+      <div>场次<b id="plays">0</b></div>
+      <div>胜场<b id="wins">0</b></div>
+      <div>连胜<b id="streak">0</b></div>
+    </div>
+  </div>
+
+  <div class="wordle-layout">
+    <section class="g-panel wordle-main">
+      <div class="wg-hint">
+        <span>中文提示</span>
+        <p id="hintZh">正在取词…</p>
+      </div>
+      <div class="wg-grid" id="grid" aria-label="猜词棋盘"></div>
+      <div class="wg-keyboard" id="keyboard" aria-label="键盘"></div>
+      <div class="g-over" id="over" hidden></div>
+    </section>
+
+    <aside class="wg-side">
+      <div class="panel">
+        <div class="panel-title"><span>怎么玩</span></div>
+        <p class="g-note">六次机会猜一个五个字母的词。每猜一次，字母会给颜色反馈。猜过的词会留在棋盘上，键盘上的字母也会跟着变色。</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><span>颜色</span></div>
+        <p class="g-note"><span class="chip chip-jade">绿</span> 位置正确　<span class="chip" style="color:var(--amber);border-color:var(--amber)">橙</span> 字母在词里，位置不对　<span class="chip">灰</span> 词里没有。</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><span>词从哪来</span></div>
+        <p class="g-note">答案只从 3,000 核心词里的五字母词中挑，中文提示取自词库释义；输入其它词时，词库里没有的会被拦下。</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="footer-note" style="margin-top:26px">
+    <span>键盘可以直接打字，Enter 提交，Backspace 删一个字母。</span>
+    <span>猜中或猜完，可以把这个词收进生词本。</span>
+  </div>
+</main>
+
+<script src="js/core.js"></script>
+<script src="js/game-wordle.js"></script>
+</body>
+</html>
+

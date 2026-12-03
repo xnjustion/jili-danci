@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三级词汇 · Lexicon — 背单词 / 精读 / 词战</title>
+<meta name="description" content="面向英语三级水平的本地学习站：3000 考纲词卡、PDF/DOCX/Markdown 精读与划词翻译、单词拦截小游戏。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d6b5a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23fbfbf6' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/effects.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 5.5h9.5a3 3 0 0 1 3 3v10" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      <path d="M20 8.5H10.5a3 3 0 0 0-3 3v7" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      <path d="M9 4v16" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+    </svg>
+    <span class="brand-name">三级词汇</span>
+    <span class="brand-sub">LEXICON</span>
+  </a>
+  <nav class="mainnav">
+    <a href="index.html" aria-current="page">总览</a>
+    <a href="words.html">背单词</a>
+    <a href="reader.html">精读</a>
+    <a href="game.html">词战</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="streak" id="streakBadge">连续 <b>0</b> 天</span>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <div>
+      <h1 class="hero-title">把 3000 个考纲词，<em>读成自己的</em></h1>
+      <p class="hero-lede">三级要求熟记约 3000 个常用词与 250 个词组，接受性词汇量约 1 万。这里备了 10,467 条词典释义、3,000 张词卡，和一条「背过 → 读进去 → 用出来」的路。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="words.html">开始今天的复习</a>
+        <a class="btn btn-ghost" href="reader.html">打开一篇文档</a>
+      </div>
+
+      <div class="ruler" aria-label="核心词掌握进度">
+        <div class="ruler-head">
+          <span>核心词掌握</span>
+          <span class="num" id="rulerCount">0 / 3,000</span>
+        </div>
+        <div class="ruler-track">
+          <div class="ruler-fill" id="rulerFill" style="width:0%"></div>
+          <span class="ruler-flag" id="rulerFlag" style="left:0%">0</span>
+        </div>
+        <div class="ruler-label"><span>0</span><span>1,500</span><span>3,000</span></div>
+      </div>
+    </div>
+
+    <aside class="today">
+      <div class="today-head">
+        <h2 style="font-size:18px;font-family:var(--font-read)">今天</h2>
+        <span class="today-date" id="todayDate">—</span>
+      </div>
+      <div class="today-metrics">
+        <div class="metric">
+          <div class="metric-value" id="mDue">0</div>
+          <div class="metric-label">到期复习</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value" id="mNew">0<small>/20</small></div>
+          <div class="metric-label">今日新词</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value" id="mMastered">0</div>
+          <div class="metric-label">已掌握</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value" id="mStreak">0</div>
+          <div class="metric-label">连续天数</div>
+        </div>
+      </div>
+      <div class="today-foot">
+        <span id="todayHint">还没有记录，先来 10 分钟。</span>
+        <a class="link-btn" href="words.html">进入 →</a>
+      </div>
+      <div class="today-foot" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)">
+        <div id="wordOfDay" style="min-width:0">
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">今日词汇</span>
+          <div style="font-family:var(--font-read);font-size:20px;line-height:1.3" id="wodWord">—</div>
+          <div style="font-size:12.5px;color:var(--ink-2);margin-top:2px" id="wodMean">正在从词库挑一个…</div>
+        </div>
+        <button class="speak-btn" id="wodSpeak" aria-label="朗读今日词汇" title="朗读">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 8.5a5 5 0 0 1 0 7" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="news" id="newsSection">
+    <div class="section-head">
+      <h2 class="section-title">今日外刊 · 科技与趣闻</h2>
+      <p class="section-note">每天自动从国外科技/趣闻 RSS 抓 10 条，点任意一条直接在精读页打开，可翻译、可划词、可收生词。</p>
+    </div>
+    <div class="news-list" id="newsList">
+      <div class="news-loading">正在抓取今日外刊…</div>
+    </div>
+  </section>
+
+  <section class="modules">
+    <div class="section-head">
+      <h2 class="section-title">三个入口</h2>
+      <p class="section-note">先记词，再在真实文章里认出来，最后用小游戏把反应速度练上来。三块数据互通：收藏的词会进生词本，错过的词会回到复习队列。</p>
+    </div>
+
+    <div class="module-list">
+      <article class="module-row">
+        <div class="module-index">01</div>
+        <div class="module-main">
+          <h3>背单词 <span>FLASHCARDS</span></h3>
+          <p>3,000 张考纲词卡，带音标、词性、中英双释义与词形变化。按 10 分钟 → 8 小时 → 1 天 → 3 天 → 7 天的间隔排队，忘记的词当天回来。</p>
+          <div class="module-facts">
+            <span class="chip">四级 / 高考标注</span>
+            <span class="chip">间隔复习</span>
+            <span class="chip">键盘操作</span>
+          </div>
+        </div>
+        <div class="module-side">
+          <div class="module-stat"><b id="modDue">0</b> 待复习</div>
+          <div class="module-stat">词库 <b>3,000</b></div>
+        </div>
+        <a class="module-cta" href="words.html" aria-label="进入背单词">
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+        </a>
+      </article>
+
+      <article class="module-row">
+        <div class="module-index">02</div>
+        <div class="module-main">
+          <h3>精读 <span>READER</span></h3>
+          <p>把 Word、PDF、TXT、Markdown 丢进来，按页读完。上端调字号、字体、行距；右侧点任意单词看音标与中英释义并收进生词本，或让 AI 把整段译成中文。</p>
+          <div class="module-facts">
+            <span class="chip">PDF</span>
+            <span class="chip">DOCX</span>
+            <span class="chip">TXT / MD</span>
+            <span class="chip">划词释义</span>
+          </div>
+        </div>
+        <div class="module-side">
+          <div class="module-stat"><b id="modDocs">0</b> 篇文档</div>
+          <div class="module-stat">词典 10,467 条</div>
+        </div>
+        <a class="module-cta" href="reader.html" aria-label="进入精读">
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+        </a>
+      </article>
+
+      <article class="module-row">
+        <div class="module-index">03</div>
+        <div class="module-main">
+          <h3>游戏厅 <span>ARCADE</span></h3>
+          <p>五款词游戏共用同一套 3,000 词库：拦截、猜词、翻牌配对、字母拼词、抄写拦截。每局结束都能把没认出的词回收进生词本。</p>
+          <div class="module-facts">
+            <span class="chip">五种玩法</span>
+            <span class="chip">错词回炉</span>
+            <span class="chip">本机记录</span>
+          </div>
+        </div>
+        <div class="module-side">
+          <div class="module-stat"><b id="modBest">0</b> 最高分</div>
+          <div class="module-stat">玩法 <b>5</b> 种</div>
+        </div>
+        <a class="module-cta" href="game.html" aria-label="进入游戏厅">
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+        </a>
+      </article>
+    </div>
+
+    <div class="footer-note">
+      <span>词库基于 ECDICT 离线词典裁剪（MIT），释义来自原词典，未做人工校订。</span>
+      <span>全部数据存在本机浏览器，不上传；翻译经本地服务转给所选引擎。</span>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/core.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
+

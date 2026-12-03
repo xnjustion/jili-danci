@@ -1,0 +1,433 @@
+/* ============================================================
+   games.css — 游戏厅公共样式（词战之外的四款）
+   与 app.css 共用同一套色板，延续「纸张 + 批改」的语言
+   ============================================================ */
+
+/* ---------------- 游戏切换条 ---------------- */
+.game-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.game-switch::-webkit-scrollbar { display: none; }
+
+.game-switch a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--ink-2);
+  transition: border-color .18s ease, background .18s ease, color .18s ease, transform .14s ease;
+}
+.game-switch a span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+.game-switch a:hover { border-color: var(--jade); transform: translateY(-1px); }
+.game-switch a.is-current {
+  border-color: var(--jade);
+  background: var(--jade-soft);
+  color: var(--jade-deep);
+}
+.game-switch a.is-current span { color: var(--jade-deep); }
+[data-theme="dark"] .game-switch a.is-current { color: var(--ink); }
+
+/* ---------------- 通用面板 ---------------- */
+.g-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+.g-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.g-bar b { color: var(--ink); font-size: 17px; letter-spacing: -.02em; margin-left: 4px; }
+.g-bar .g-spacer { flex: 1 1 auto; }
+
+.g-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+.g-over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 26px;
+  text-align: center;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+  z-index: 9;
+}
+.g-over[hidden] { display: none; }
+.g-over h3 { font-family: var(--font-read); font-size: 24px; }
+.g-over p { font-size: 13px; color: var(--muted); max-width: 46ch; line-height: 1.8; }
+.g-over .g-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+
+/* ============================================================
+   02 猜词 WORDLE
+   ============================================================ */
+.wordle-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 18px;
+  align-items: start;
+}
+
+.wordle-main { position: relative; }
+
+.wg-hint {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+}
+.wg-hint span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .08em;
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+.wg-hint p { font-family: var(--font-read); font-size: 16px; color: var(--ink); min-width: 0; }
+
+.wg-grid {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 7px;
+  max-width: 330px;
+  margin: 0 auto;
+}
+.wg-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+
+.wg-tile {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: transform .12s ease, background .2s ease, border-color .2s ease;
+}
+.wg-tile.is-filled { border-color: var(--ink-2); animation: wg-pop .16s ease-out; }
+.wg-tile.is-right { background: var(--jade); border-color: var(--jade); color: #fbfbf6; }
+.wg-tile.is-present { background: var(--amber); border-color: var(--amber); color: #fff; }
+.wg-tile.is-absent { background: var(--surface-2); border-color: var(--line); color: var(--muted); }
+.wg-row.is-shake { animation: fx-shake .36s; }
+
+@keyframes wg-pop { from { transform: scale(.9); } to { transform: scale(1); } }
+
+.wg-keyboard { margin-top: 18px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.kb-row { display: flex; gap: 5px; }
+.kb-key {
+  min-width: 34px;
+  height: 42px;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background .15s ease, transform .1s ease;
+}
+.kb-key:active { transform: translateY(1px); }
+.kb-key.is-right { background: var(--jade); border-color: var(--jade); color: #fbfbf6; }
+.kb-key.is-present { background: var(--amber); border-color: var(--amber); color: #fff; }
+.kb-key.is-absent { background: var(--surface-2); border-color: var(--line); color: var(--muted); }
+.kb-key.is-wide { min-width: 64px; font-size: 11.5px; }
+
+.wg-side .panel { margin-bottom: 12px; }
+
+/* ============================================================
+   03 配对 MEMORY
+   ============================================================ */
+.mem-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.mem-card {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  perspective: 900px;
+  cursor: pointer;
+}
+.mem-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+.mem-card.is-open .mem-inner,
+.mem-card.is-done .mem-inner { transform: rotateY(180deg); }
+
+.mem-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  backface-visibility: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--surface);
+  text-align: center;
+  overflow: hidden;
+}
+.mem-face--front {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 7px, color-mix(in srgb, var(--line) 45%, transparent) 7px 8px),
+    var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+}
+.mem-face--back {
+  transform: rotateY(180deg);
+  font-family: var(--font-read);
+  font-size: 15px;
+  line-height: 1.35;
+  word-break: break-word;
+}
+.mem-card.is-en .mem-face--back { font-family: var(--font-read); font-size: 16px; }
+.mem-card.is-zh .mem-face--back { font-family: var(--font-ui); font-size: 14px; }
+
+.mem-card.is-done .mem-face--back {
+  border-color: var(--jade);
+  background: var(--jade-soft);
+  color: var(--jade-deep);
+}
+[data-theme="dark"] .mem-card.is-done .mem-face--back { color: var(--ink); }
+.mem-card.is-miss { animation: fx-shake .36s; }
+
+/* ============================================================
+   04 拼词 SPELL
+   ============================================================ */
+.spell-main { max-width: 720px; margin: 0 auto; }
+
+.spell-prompt {
+  text-align: center;
+  padding: 18px 0 6px;
+}
+.spell-zh { font-family: var(--font-read); font-size: 26px; line-height: 1.35; }
+.spell-meta {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+
+.spell-slots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 18px 0 22px;
+  min-height: 52px;
+}
+.spell-slot {
+  width: 40px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  text-transform: lowercase;
+  background: none;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  padding: 0;
+  color: var(--ink);
+  transition: border-color .2s ease, color .2s ease;
+}
+.spell-slot.is-filled { color: var(--ink); }
+.spell-slot.is-hint { color: var(--muted); border-bottom-style: dashed; }
+
+.spell-letters {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.spell-key {
+  min-width: 42px;
+  height: 46px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  cursor: pointer;
+  transition: transform .12s ease, border-color .18s ease, background .18s ease;
+}
+.spell-key:hover { border-color: var(--jade); background: var(--jade-soft); }
+.spell-key:active { transform: translateY(1px); }
+.spell-key.is-used { opacity: .3; pointer-events: none; }
+
+.spell-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   05 打字 TYPE RAIN
+   ============================================================ */
+.type-arena {
+  position: relative;
+  height: clamp(360px, 54vh, 560px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.type-arena::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--line) 50%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--line) 50%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: .45;
+  pointer-events: none;
+}
+
+.type-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--surface);
+  font-family: var(--font-read);
+  font-size: 17px;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  will-change: transform;
+}
+.type-word.is-hit {
+  border-color: var(--jade);
+  background: var(--jade-soft);
+  color: var(--jade-deep);
+  transform: scale(1.06);
+  opacity: 0;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.type-word.is-target { border-color: var(--jade); box-shadow: 0 0 0 2px color-mix(in srgb, var(--jade) 22%, transparent); }
+
+.type-hud {
+  position: absolute;
+  inset: 12px 14px auto 14px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  pointer-events: none;
+  z-index: 3;
+}
+.type-hud b { color: var(--ink); }
+
+.type-combo {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  color: var(--jade);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.type-combo.is-on { opacity: 1; }
+
+.type-input {
+  width: 100%;
+  margin-top: 14px;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: .04em;
+  text-align: center;
+}
+.type-input:focus { border-color: var(--jade); outline: none; box-shadow: 0 0 0 3px var(--jade-soft); }
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 900px) {
+  .wordle-layout { grid-template-columns: minmax(0, 1fr); }
+  .wordle-layout .wg-side { order: 2; }
+  .wg-side .panel { margin-bottom: 10px; }
+}
+
+@media (max-width: 560px) {
+  .game-shell { padding-left: 16px; padding-right: 16px; }
+  .mem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mem-card { aspect-ratio: 5 / 3; }
+  .wg-grid { max-width: 100%; }
+  .wg-tile { font-size: 18px; }
+  .kb-key { min-width: 26px; height: 40px; padding: 0 6px; font-size: 12px; }
+  .kb-key.is-wide { min-width: 52px; }
+  .spell-zh { font-size: 22px; }
+  .spell-slot { width: 30px; height: 44px; font-size: 17px; }
+  .spell-key { min-width: 36px; height: 42px; font-size: 15px; }
+  .g-panel { padding: 16px; }
+}
+

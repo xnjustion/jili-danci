@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>打字 · 三级词汇 Lexicon</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d6b5a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23fbfbf6' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/games.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 5.5h9.5a3 3 0 0 1 3 3v10" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      <path d="M20 8.5H10.5a3 3 0 0 0-3 3v7" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      <path d="M9 4v16" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+    </svg>
+    <span class="brand-name">三级词汇</span>
+    <span class="brand-sub">LEXICON</span>
+  </a>
+  <nav class="mainnav">
+    <a href="index.html">总览</a>
+    <a href="words.html">背单词</a>
+    <a href="reader.html">精读</a>
+    <a href="game.html">词战</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="streak" id="streakBadge">连续 <b>0</b> 天</span>
+  </div>
+</header>
+
+<main class="game-shell">
+  <nav class="game-switch" aria-label="游戏切换">
+    <a href="game.html"><span>01</span>词战</a>
+    <a href="game-wordle.html"><span>02</span>猜词</a>
+    <a href="game-match.html"><span>03</span>配对</a>
+    <a href="game-spell.html"><span>04</span>拼词</a>
+    <a href="game-type.html" class="is-current" aria-current="page"><span>05</span>打字</a>
+  </nav>
+
+  <div class="game-head">
+    <div>
+      <h1 class="game-title">抄写拦截 <span>TYPE RAIN</span></h1>
+      <p class="game-sub">单词往下掉，一本正经地把它敲进下面的输入框就行。敲对一个清掉一个，掉到底就扣时间。</p>
+    </div>
+    <div class="game-stats">
+      <div>最好<b id="best">0</b></div>
+      <div>连击纪录<b id="bestCombo">0</b></div>
+    </div>
+  </div>
+
+  <div class="type-arena" id="arena">
+    <div class="type-hud">
+      <span>时间 <b id="clock">60</b> 秒</span>
+      <span>得分 <b id="score">0</b></span>
+      <span>连击 <b id="combo">0</b></span>
+    </div>
+    <div class="g-over" id="over"></div>
+  </div>
+
+  <input class="type-input" id="typeInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在这里输入掉下来的单词">
+
+  <div class="footer-note" style="margin-top:18px">
+    <span>敲对整词自动判定，也可以按 Enter 提交。</span>
+    <span>60 秒后结算；漏掉的词会扣 3 秒。</span>
+  </div>
+</main>
+
+<script src="js/core.js"></script>
+<script src="js/game-type.js"></script>
+</body>
+</html>
+

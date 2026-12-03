@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拼词 · 三级词汇 Lexicon</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d6b5a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23fbfbf6' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/games.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 5.5h9.5a3 3 0 0 1 3 3v10" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      <path d="M20 8.5H10.5a3 3 0 0 0-3 3v7" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      <path d="M9 4v16" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+    </svg>
+    <span class="brand-name">三级词汇</span>
+    <span class="brand-sub">LEXICON</span>
+  </a>
+  <nav class="mainnav">
+    <a href="index.html">总览</a>
+    <a href="words.html">背单词</a>
+    <a href="reader.html">精读</a>
+    <a href="game.html">词战</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="streak" id="streakBadge">连续 <b>0</b> 天</span>
+  </div>
+</header>
+
+<main class="game-shell">
+  <nav class="game-switch" aria-label="游戏切换">
+    <a href="game.html"><span>01</span>词战</a>
+    <a href="game-wordle.html"><span>02</span>猜词</a>
+    <a href="game-match.html"><span>03</span>配对</a>
+    <a href="game-spell.html" class="is-current" aria-current="page"><span>04</span>拼词</a>
+    <a href="game-type.html"><span>05</span>打字</a>
+  </nav>
+
+  <div class="game-head">
+    <div>
+      <h1 class="game-title">字母拼词 <span>SPELL</span></h1>
+      <p class="game-sub">给中文、给首字母，字母块是打乱的。按顺序点字母把词拼出来，拼满自动判定。60 秒，看你能拼对多少个。</p>
+    </div>
+    <div class="game-stats">
+      <div>第<b id="round">1</b>/10</div>
+      <div>得分<b id="score">0</b></div>
+      <div>剩余<b id="clock">60</b></div>
+    </div>
+  </div>
+
+  <div class="g-panel" style="position:relative">
+    <div class="spell-main">
+      <div class="spell-prompt">
+        <div class="spell-zh" id="zh">正在取词…</div>
+        <div class="spell-meta" id="meta"></div>
+      </div>
+      <div class="spell-slots" id="slots"></div>
+      <div class="spell-letters" id="letters"></div>
+      <div class="spell-actions">
+        <button class="btn btn-sm btn-ghost" id="undo">撤回一个</button>
+        <button class="btn btn-sm btn-ghost" id="hint">提示下一个字母（-5 秒）</button>
+        <button class="btn btn-sm btn-ghost" id="skip">跳过</button>
+      </div>
+    </div>
+    <div class="g-over" id="over" hidden></div>
+  </div>
+
+  <div class="footer-note" style="margin-top:22px">
+    <span>词长 4–9 个字母，首字母先给出来，其余靠字母块拼。</span>
+    <span>拼错会扣 3 秒，提示扣 5 秒；时间归零结算。</span>
+  </div>
+</main>
+
+<script src="js/core.js"></script>
+<script src="js/game-spell.js"></script>
+</body>
+</html>
+

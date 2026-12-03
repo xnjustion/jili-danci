@@ -1,0 +1,160 @@
+/* ============================================================
+   effects.css — 站点动效层（只加动效，不改基础版式）
+   概念沿用「批改过的考纲清单」：翻卡、朱笔划线、盖章、翻页
+   ============================================================ */
+
+/* ---------- 跨页过渡（Chrome 125+ 原生 View Transition，旧浏览器自动忽略） ---------- */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) { animation: vt-out .22s ease both; }
+::view-transition-new(root) { animation: vt-in .30s cubic-bezier(.2, .7, .2, 1) both; }
+
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 通用 ---------- */
+.ruler-fill,
+.meter .bar i,
+.combo-bar i {
+  transition: width .8s cubic-bezier(.2, .7, .2, 1);
+}
+
+/* 卡片与列表的入场：一次性、轻微，不逐块炫技 */
+@keyframes fx-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fx-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fx-flip-in {
+  0% { opacity: 0; transform: perspective(1200px) rotateX(-72deg) translateY(6px); }
+  100% { opacity: 1; transform: perspective(1200px) rotateX(0) translateY(0); }
+}
+
+@keyframes fx-draw-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes fx-stamp {
+  0% { transform: scale(1.9) rotate(-6deg); opacity: 0; }
+  55% { transform: scale(.96) rotate(-2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes fx-shake {
+  10%, 90% { transform: translateX(-2px); }
+  30%, 70% { transform: translateX(3px); }
+  50% { transform: translateX(-4px); }
+}
+
+@keyframes fx-page-turn {
+  from { opacity: .18; transform: translateX(18px); filter: blur(1px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes fx-pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--jade) 40%, transparent); }
+  100% { box-shadow: 0 0 0 12px transparent; }
+}
+
+.is-shake { animation: fx-shake .36s cubic-bezier(.36, .07, .19, .97); }
+
+/* ---------- 首页 ---------- */
+.hero-title { position: relative; }
+.hero-title em { position: relative; }
+
+/* ---------- 背单词：翻卡 + 朱笔划线 + 盖章 ---------- */
+#answer.is-flip { animation: fx-flip-in .48s cubic-bezier(.2, .8, .2, 1) both; }
+
+#answer.is-flip .answer-zh {
+  position: relative;
+}
+
+#answer.is-flip .answer-zh::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -7px;
+  height: 2px;
+  background: var(--red);
+  opacity: .55;
+  transform-origin: left center;
+  animation: fx-draw-line .55s .12s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+#wordText.is-stamp { animation: fx-stamp .5s cubic-bezier(.2, .8, .2, 1); transform-origin: left center; }
+
+.wordcard .rate-btn { transition: transform .14s ease, background .18s ease, border-color .18s ease; }
+.wordcard .rate-btn:hover { transform: translateY(-2px); }
+.wordcard .rate-btn:active { transform: translateY(0) scale(.985); }
+
+/* 词库行的交错出现 */
+#libBody tr { animation: fx-fade .22s ease both; }
+
+/* ---------- 精读：翻页与划词反馈 ---------- */
+.sheet-inner.is-turn { animation: fx-page-turn .34s cubic-bezier(.2, .7, .2, 1) both; }
+
+.doc-block mark { transition: background .2s ease; }
+
+.trans-panel .panel-title { position: relative; }
+
+/* ---------- 弹层 ---------- */
+@supports (transition-behavior: allow-discrete) {
+  .modal.is-open { animation: fx-fade .2s ease both; }
+}
+
+/* ---------- 只让动效在允许的时候发生 ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title { animation: fx-rise .62s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero-lede { animation: fx-rise .62s .08s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero-actions { animation: fx-rise .62s .14s cubic-bezier(.2, .7, .2, 1) both; }
+  .ruler { animation: fx-fade .5s .2s ease both; }
+  .today { animation: fx-rise .6s .1s cubic-bezier(.2, .7, .2, 1) both; }
+
+  .module-row { animation: fx-rise .55s cubic-bezier(.2, .7, .2, 1) both; }
+  .module-row:nth-child(1) { animation-delay: .06s; }
+  .module-row:nth-child(2) { animation-delay: .14s; }
+  .module-row:nth-child(3) { animation-delay: .22s; }
+
+  .aside-panel .panel { animation: fx-rise .5s cubic-bezier(.2, .7, .2, 1) both; }
+  .aside-panel .panel:nth-child(2) { animation-delay: .07s; }
+  .aside-panel .panel:nth-child(3) { animation-delay: .13s; }
+
+  .wordcard { animation: fx-rise .45s cubic-bezier(.2, .7, .2, 1) both; }
+
+  .game-switch a { animation: fx-fade .3s ease both; }
+
+  .panel-title .num, .streak b { transition: color .3s ease; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none !important; }
+}
+
+/* ---------- 顶栏在滚动时收紧一点（滚动驱动，不支持的浏览器保持原样） ---------- */
+@supports (animation-timeline: scroll()) {
+  .topbar {
+    animation: topbar-tighten linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 160px;
+  }
+  @keyframes topbar-tighten {
+    to { box-shadow: 0 1px 0 var(--line), 0 10px 30px -26px rgba(20, 31, 29, .55); }
+  }
+}
+

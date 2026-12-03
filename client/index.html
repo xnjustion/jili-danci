@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>工控助手</title>
+    <script>
+      /**
+       * H5 的 rpx 基准：uni-app 用 rem 实现 rpx（1rem = 32rpx，故 font-size = 视口宽 / 23.4375）。
+       * 手机端（≤750px）保持原有等比缩放；PC 宽屏把基准锁在 750，使 1rpx = 1px，
+       * 页面按 750 设计稿真实尺寸呈现，再由 App.vue 里的宽屏样式居中限宽。
+       * uni 自己的 updateRem 会先跑，这里延迟 30ms 覆盖它，并在启动后用短定时校正几次。
+       */
+      (function () {
+        var BASE = 750;
+        function fix() {
+          var w = Math.min(window.innerWidth, document.documentElement.clientWidth) || BASE;
+          var width = w <= BASE ? w : BASE;
+          document.documentElement.style.fontSize = width / 23.4375 + 'px';
+        }
+        function later() {
+          setTimeout(fix, 30);
+        }
+        window.addEventListener('resize', later, false);
+        window.addEventListener('load', later, false);
+        window.addEventListener('orientationchange', later, false);
+        setTimeout(fix, 30);
+        var n = 0;
+        var t = setInterval(function () {
+          fix();
+          if (++n > 6) clearInterval(t);
+        }, 400);
+      })();
+    </script>
+    <!--preload-links-->
+    <!--app-context-->
+  </head>
+  <body>
+    <div id="app"><!--app-html--></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
