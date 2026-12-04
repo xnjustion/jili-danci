@@ -777,12 +777,12 @@ async function handleImport(req, res) {
     const buffer = Buffer.from(base64, 'base64');
     const ext = path.extname(name).toLowerCase();
     let text = '';
-    if (ext === '.txt' || ext === '.md' || ext === '.json') text = buffer.toString('utf8');
+    if (ext === '.txt' || ext === '.md' || ext === '.json' || ext === '.csv') text = buffer.toString('utf8');
     else if (ext === '.docx') text = docxText(buffer);
     else if (ext === '.xlsx') text = JSON.stringify(xlsxRows(buffer));
     else if (ext === '.pdf') text = pdfText(buffer);
     else if (/^image\//.test(mime) || /\.(png|jpe?g|webp|bmp)$/i.test(name)) text = await recognizeImage(base64, mime || 'image/jpeg', llm);
-    else return sendJson(res, 400, { ok: false, error: '支持 PDF、DOCX、TXT、JSON、MD 和图片文件' });
+    else return sendJson(res, 400, { ok: false, error: '支持 TXT、CSV、JSON、MD、XLSX、DOCX、PDF 和图片' });
     if (!text) return sendJson(res, 422, { ok: false, error: ext === '.pdf' ? 'PDF 未提取到可选文本；扫描版 PDF 请截图后以图片导入并使用 AI 识别' : '没有识别到可阅读的文本' });
     if (text.length > 60000) text = text.slice(0, 60000);
     sendJson(res, 200, { ok: true, title: path.basename(name, ext) || '导入文章', text });
