@@ -1,11 +1,11 @@
 ﻿# 用微信开发者工具打开小程序工程（构建产物目录）
-# 用法：双击「工控助手-打开小程序」快捷方式
+# 用法：双击「叽里单词-打开小程序」快捷方式
 # 前提：开发者工具「设置 → 安全设置」里已开启「服务端口」
 
 . (Join-Path $PSScriptRoot '_common.ps1')
 
 Write-Host ''
-Write-Host '========== 工控助手 · 打开小程序 ==========' -ForegroundColor Cyan
+Write-Host '========== 叽里单词 · 打开小程序 ==========' -ForegroundColor Cyan
 Write-Host ''
 
 # 常见安装位置（本机在 Program Files (x86) 下）
@@ -25,7 +25,7 @@ if (-not $cli) {
 没有找到微信开发者工具的 cli.bat。
 
 处理办法：确认「微信开发者工具」已安装，然后手动打开它，
-用「导入项目」选择目录：E:\工控助手\client\dist\build\mp-weixin
+用「导入项目」选择目录：E:\叽里单词\client\dist\build\mp-weixin
 '@
 }
 Write-Info ('开发者工具：' + $cli)
@@ -38,7 +38,7 @@ if (-not (Test-Path -LiteralPath $projDir)) {
   Stop-WithMessage @'
 小程序构建产物不存在。
 
-处理办法：在 E:\工控助手\client 下执行
+处理办法：在 E:\叽里单词\client 下执行
   npm run dev:mp-weixin
 生成后再双击本快捷方式。
 '@
@@ -49,7 +49,7 @@ Write-Ok ('小程序目录：' + $projDir)
 if (Test-PortListening 3000) {
   Write-Ok '后端在运行，小程序里的接口可用。'
 } else {
-  Write-WarnTip '后端没在运行，小程序页面会提示网络异常。建议先双击「工控助手-启动后端」。'
+  Write-WarnTip '后端没在运行，小程序页面会提示网络异常。建议先双击「叽里单词-启动后端」。'
 }
 
 Write-Host ''

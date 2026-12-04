@@ -13,7 +13,7 @@ export default defineConfig({
   },
   server: {
     host: '0.0.0.0',          // 允许手机/局域网访问
-    port: 5180,               // 避开 admin 用的 5173
+    port: 5180,               // H5 预览端口
     strictPort: false,        // 5180 被占时自动换
     proxy: {
       '/api': {

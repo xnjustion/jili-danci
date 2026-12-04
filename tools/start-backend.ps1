@@ -1,11 +1,11 @@
 ﻿# 启动小程序后端（Express + MySQL），监听 3000 端口
-# 用法：双击「工控助手-启动后端」快捷方式，或在此目录执行
+# 用法：双击「叽里单词-启动后端」快捷方式，或在此目录执行
 #   powershell -ExecutionPolicy Bypass -NoProfile -File start-backend.ps1
 
 . (Join-Path $PSScriptRoot '_common.ps1')
 
 Write-Host ''
-Write-Host '========== 工控助手 · 启动后端 ==========' -ForegroundColor Cyan
+Write-Host '========== 叽里单词 · 启动后端 ==========' -ForegroundColor Cyan
 Write-Host ''
 
 # 1. 已在运行就不重复起
@@ -65,7 +65,7 @@ if (Wait-Port 3000 40) {
     Write-WarnTip '端口已监听，但健康检查未通过，请看 Node 窗口的报错。'
   }
   Write-Host ''
-  Write-Host '提示：停止后端 = 在那个 Node 窗口按 Ctrl+C，或双击「工控助手-停止全部服务」。' -ForegroundColor DarkGray
+  Write-Host '提示：停止后端 = 在那个 Node 窗口按 Ctrl+C，或双击「叽里单词-停止全部服务」。' -ForegroundColor DarkGray
 } else {
   Write-Bad '等待 40 秒后端仍未监听 3000 端口，请看弹出的 Node 窗口报了什么错。'
 }

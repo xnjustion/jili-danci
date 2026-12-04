@@ -1,6 +1,11 @@
 /**
- * 工控助手 后端入口
+ * 叽里单词 后端入口
  * 启动：npm start（生产）/ npm run dev（开发，改动自动重启）
+ *
+ * 职责只有两件事：
+ *   1. /api/*         账号、系统配置、反馈、发音
+ *   2. /english-api/* 词典、翻译、朗读、新闻、学习进度同步
+ * 词库与阅读页是静态资源，直接由 Express 托管。
  */
 const path = require('path');
 const express = require('express');
@@ -50,15 +55,14 @@ mountEnglishApi(app);
 app.use((req, res, next) => {
   const start = Date.now();
   res.on('finish', () => {
-    // 不记录 query，英语朗读接口会把整句文本放在查询参数里。
+    // 不记录 query，朗读接口会把整句文本放在查询参数里。
     console.log(`${req.method} ${req.path} ${res.statusCode} ${Date.now() - start}ms`);
   });
   next();
 });
 
-// 静态资源：CSV 导出文件、资料图片等
+// 静态资源：词库 JSON、阅读页等
 app.use('/static', express.static(config.publicDir, { maxAge: '1h' }));
-// 英语学习站与主应用共用同一 Express 服务和端口。
 app.use('/english', express.static(path.join(config.publicDir, 'english'), { index: 'index.html', maxAge: '1h' }));
 
 // 业务接口
@@ -68,12 +72,14 @@ app.use(config.apiPrefix, apiRouter);
 app.get('/', (req, res) => {
   res.json({
     code: 0,
-    msg: '工控助手后端服务运行中',
+    msg: '叽里单词后端服务运行中',
     data: {
-      service: 'gongkong-server',
+      service: 'jili-danci-server',
       apiPrefix: config.apiPrefix,
       health: `${config.apiPrefix}/health`,
-      modules: ['auth', 'config', 'fault', 'brand', 'doc', 'calc', 'collect', 'ledger', 'feedback']
+      modules: ['auth', 'config', 'feedback', 'tts'],
+      english: '/english-api/health',
+      reader: '/english/'
     }
   });
 });
@@ -83,9 +89,9 @@ app.use(errorHandler);
 
 app.listen(config.port, async () => {
   console.log('========================================');
-  console.log(` 工控助手后端已启动：http://127.0.0.1:${config.port}`);
+  console.log(` 叽里单词后端已启动：http://127.0.0.1:${config.port}`);
   console.log(` 接口前缀：${config.apiPrefix}    健康检查：${config.apiPrefix}/health`);
-  console.log(` 开发模式：${config.devMode ? '开启（可用虚拟 openid 登录）' : '关闭'}`);
+  console.log(` 英语接口：/english-api    开发模式：${config.devMode ? '开启' : '关闭'}`);
   console.log('========================================');
   await checkConnection();
 });

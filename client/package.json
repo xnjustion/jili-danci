@@ -1,8 +1,8 @@
 {
-  "name": "gongkong-client",
+  "name": "jili-danci-client",
   "version": "1.0.0",
   "private": true,
-  "description": "工控助手 - UniApp Vue3 微信小程序",
+  "description": "叽里单词 - UniApp Vue3 英语背词小程序",
   "scripts": {
     "dev:mp-weixin": "uni -p mp-weixin",
     "build:mp-weixin": "uni build -p mp-weixin",

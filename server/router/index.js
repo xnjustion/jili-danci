@@ -1,21 +1,13 @@
 /**
- * 路由总入口：所有子路由在这里统一挂载，便于一眼看清接口地图
+ * 路由总入口：小程序在线能力（账号 / 配置 / 反馈 / 发音）
+ * 英语学习接口在 server/english-api.js，单独挂在 /english-api。
  */
 const express = require('express');
 
 const router = express.Router();
 
 router.use('/auth', require('./auth'));
-router.use('/admin', require('./admin'));
 router.use('/config', require('./config'));
-router.use('/fault', require('./fault'));
-router.use('/brand', require('./brand'));
-router.use('/material', require('./material'));
-router.use('/doc', require('./doc'));
-router.use('/electric', require('./electric'));
-router.use('/calc', require('./calc'));
-router.use('/collect', require('./collect'));
-router.use('/ledger', require('./ledger'));
 router.use('/feedback', require('./feedback'));
 router.use('/tts', require('./tts'));
 

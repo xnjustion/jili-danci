@@ -1,15 +1,15 @@
-﻿# 停止全部开发服务：后端(3000) + 管理后台(5173) + H5手机端(5180)
+﻿# 停止全部开发服务：后端(3000) + H5(5180)
 # MySQL 服务不停（它是开机自启的常驻服务，需要单独停就用 Stop-Service MySQL80）
 
 . (Join-Path $PSScriptRoot '_common.ps1')
 
 Write-Host ''
-Write-Host '========== 工控助手 · 停止全部服务 ==========' -ForegroundColor Cyan
+Write-Host '========== 叽里单词 · 停止全部服务 ==========' -ForegroundColor Cyan
 Write-Host ''
 
 $stopped = 0
 
-foreach ($port in @(3000, 5173, 5180)) {
+foreach ($port in @(3000, 5180)) {
   $conns = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue
   if (-not $conns) {
     Write-Host ('端口 ' + $port + ' 没有服务在运行') -ForegroundColor DarkGray
@@ -36,7 +36,7 @@ Start-Sleep -Seconds 1
 
 Write-Host ''
 Write-Host '========== 当前状态 ==========' -ForegroundColor Cyan
-foreach ($port in @(3000, 5173, 5180)) {
+foreach ($port in @(3000, 5180)) {
   if (Test-PortListening $port) {
     Write-Bad ('端口 ' + $port + ' 仍在监听')
   } else {

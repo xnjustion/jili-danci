@@ -29,33 +29,44 @@
 ## 目录结构
 
 ```
-├─ client/                  小程序前端（UniApp）
-│  ├─ src/pages/english/    背单词主页（今日词卡、场景、新闻、跟打等全部模块）
-│  ├─ src/pages/mine/       我的（头像、学习统计、设置入口）
-│  ├─ src/pages/auth/       登录 / 注册
-│  ├─ src/pages/feedback/   反馈建议
-│  ├─ src/pages/about/      关于我们
-│  ├─ src/pages/disclaimer/ 免责声明
-│  ├─ src/config.js         API 地址（VITE_API_BASE_URL）/ 前缀 / 超时
-│  ├─ src/utils/request.js  请求封装（自动带令牌）
-│  ├─ src/store/            Pinia（登录态、公告）
-│  └─ src/static/           图标、tabbar、品牌图（含头像小鸟 avatar-bird.png）
-├─ server/                  后端
-│  ├─ app.js                入口（CORS / 静态资源 / 业务路由 / 错误处理）
-│  ├─ english-api.js        英语学习接口（词典、翻译、朗读、新闻、进度同步…）
-│  ├─ config/               配置与 MySQL 连接池（全部读 .env）
-│  ├─ router/ controller/   早期工控资料模块的路由与控制器（见下方说明）
-│  ├─ public/english/       英语学习静态资源：词库 JSON（data/nce）、朗读与阅读页
-│  ├─ sql/                  建库脚本（init.sql 等）
-│  └─ scripts/smoke.js      接口冒烟测试
-├─ admin/                   管理后台（Vue3 + Element Plus，独立 Web 工程）
-├─ tools/                   本机启动 / 停止脚本（PowerShell）
-└─ README.md                本文件
+├─ client/                   小程序前端（UniApp）
+│  ├─ src/pages/english/     背单词主页（今日词卡、场景、新闻、跟打等全部模块）
+│  ├─ src/pages/mine/        我的（头像、学习统计、设置入口）
+│  ├─ src/pages/auth/        登录 / 注册
+│  ├─ src/pages/feedback/    反馈建议
+│  ├─ src/pages/about/       关于我们
+│  ├─ src/pages/disclaimer/  免责声明
+│  ├─ src/config.js          API 地址（VITE_API_BASE_URL）/ 前缀 / 超时
+│  ├─ src/api/index.js       接口集中声明
+│  ├─ src/utils/request.js   请求封装（自动带令牌）
+│  ├─ src/store/             Pinia（登录态、系统配置）
+│  ├─ src/data/              内置词库与场景数据（core.json / phrases.json / scenarios.js）
+│  ├─ src/static/            图标、tabbar、品牌图（含头像小鸟 avatar-bird.png）
+│  ├─ scripts/               品牌图标与头像生成脚本
+│  └─ tools/                 tabbar 图标生成、公式自测脚本
+├─ server/                   后端
+│  ├─ app.js                 入口（CORS / 静态资源 / 路由 / 错误处理）
+│  ├─ english-api.js         英语接口（词典、翻译、朗读、新闻、进度同步）
+│  ├─ config/                配置与 MySQL 连接池（全部读 .env）
+│  ├─ router/ controller/    账号、配置、反馈、发音四组接口
+│  ├─ public/english/        词库 JSON（data/nce）、朗读与阅读页静态资源
+│  ├─ sql/english.sql        建库脚本（4 张表 + 种子配置）
+│  └─ scripts/               词库抓取与转换脚本（nce / pets3）
+├─ tools/                    本机启动、停止、打开小程序脚本（PowerShell）
+└─ README.md                 本文件
 ```
 
 ## 一、本地跑起来
 
-### 1. 起后端（MySQL 8.0 + Node 18+）
+### 1. 建库
+
+```bash
+mysql -u root -p < server/sql/english.sql
+```
+
+会创建 `gongkong` 库和 4 张表：`app_user`（账号）、`english_progress`（学习进度）、`feedback`（反馈）、`system_config`（公告/联系方式/免责声明），并写入 4 条配置种子。库名想换，改 SQL 里的三处 `gongkong` 并同步 `server/.env` 的 `DB_NAME`。
+
+### 2. 起后端
 
 ```bash
 cd server
@@ -64,15 +75,9 @@ npm install
 npm start                 # 或 npm run dev，改动自动重启
 ```
 
-浏览器打开 `http://127.0.0.1:3000` 能看到接口地图，说明服务活着；`/api/health` 为健康检查。
+浏览器打开 `http://127.0.0.1:3000` 能看到接口地图；`/api/health` 与 `/english-api/health` 都能通就说明服务活着。
 
-需要数据库表时先导入脚本：
-
-```bash
-mysql -u root -p < server/sql/init.sql
-```
-
-### 2. 编小程序
+### 3. 编小程序
 
 ```bash
 cd client
@@ -83,28 +88,33 @@ npm run build:mp-weixin   # 正式包，产物在 dist/build/mp-weixin
 
 用微信开发者工具「导入项目」选产物目录，详情 → 本地设置 → 勾选「不校验合法域名」（本地默认连 `http://127.0.0.1:3000`）。真机或发布包需在 `client/.env` 配 `VITE_API_BASE_URL`，且必须是 HTTPS 域名。
 
-### 3. H5 预览
+### 4. H5 预览
 
 ```bash
 cd client
 npm run dev:h5            # 默认 5180 端口，hash 路由
 ```
 
-H5 默认同源，由 Vite 代理 `/api` 与 `/english-api` 到 3000 端口；上线时 Nginx 需代理这两个路径。
+H5 默认同源，由 Vite 代理 `/api`、`/english-api`、`/english` 到 3000 端口；上线时 Nginx 需代理这三个路径。
 
-### 4. 管理后台
-
-```bash
-cd admin
-npm install
-npm run dev               # 默认 5173
-```
-
-生产构建 `npm run build` 后由 Nginx 直接托管静态文件。
+Windows 上也可以直接用 `tools/start-all.ps1`：一键起 MySQL + 后端 + H5，并打印手机局域网访问地址。
 
 ## 二、接口
 
-### 英语学习接口（前缀 `/english-api`，13 个）
+### 小程序在线能力（前缀 `/api`）
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| POST | `/auth/login` | 微信 code 换 openid 与令牌（未配 appid 时走开发模式） |
+| POST | `/auth/register` · `/auth/ulogin` | 用户名密码注册 / 登录 |
+| GET | `/auth/me` | 当前账号信息 |
+| POST | `/auth/merge-progress` | 首次登录把本机进度并入账号 |
+| GET | `/config/all` · `/config/:key` | 系统配置（公告、首页文案、联系方式、免责声明） |
+| POST | `/feedback` | 提交反馈 |
+| GET | `/tts` | 单词发音 mp3 |
+| GET | `/health` | 健康检查 |
+
+### 英语学习接口（前缀 `/english-api`）
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
@@ -119,11 +129,7 @@ npm run dev               # 默认 5173
 | GET | `/news` | 英语新闻列表 |
 | GET | `/article` | 按 URL 抓取文章并切段 |
 | GET | `/img` | 图片代理 |
-| GET / POST | `/progress` | 学习进度读取 / 上报（按 deviceId 或登录账号） |
-
-### 业务接口（前缀 `/api`）
-
-仍保留早期工控资料模块（`auth / config / fault / brand / material / doc / electric / calc / collect / ledger / feedback / tts`）与 `/api/admin/*` 管理接口。**前端已不再调用这些模块**，它们不影响英语功能的运行，属于待清理的历史代码；建库脚本与后台页面也一并保留，需要时可删除。
+| GET / POST | `/progress` | 学习进度读取 / 上报（按 deviceId 或账号 openid） |
 
 ## 三、数据与隐私
 

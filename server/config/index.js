@@ -6,7 +6,7 @@ require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 
 const toBool = (v) => String(v).toLowerCase() === 'true';
 const isProduction = process.env.NODE_ENV === 'production';
-const tokenSalt = process.env.TOKEN_SALT || 'gongkong_default_salt';
+const tokenSalt = process.env.TOKEN_SALT || 'jili_danci_default_salt';
 const devMode = toBool(process.env.DEV_MODE);
 
 if (isProduction) {
