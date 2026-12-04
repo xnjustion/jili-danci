@@ -95,7 +95,7 @@ function logoutAccount() {
 
 <style lang="scss" scoped>
 .page {
-  padding: 24rpx;
+  padding: 24rpx 24rpx calc(150rpx + env(safe-area-inset-bottom));
 }
 
 .profile {
