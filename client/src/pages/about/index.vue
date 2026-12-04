@@ -49,7 +49,7 @@ import { useUserStore } from '@/store/user';
 const user = useUserStore();
 
 const features = [
-  { name: '分级词库', desc: '考纲、新概念分册与公共英语三级等多套词表，可自由切换每日学习词库' },
+  { name: '分级词库', desc: '考纲、三级词汇、新概念分册等多套词表，可自由切换每日学习词库' },
   { name: '每日词卡', desc: '按遗忘节奏安排新词与复习，支持记一词自动抽下一词' },
   { name: '跟打与新闻', desc: '英文跟打练习、新闻阅读与常用词组积累' },
   { name: '进度同步', desc: '登录后学习记录跨设备保存，按词库分别累计掌握情况' }

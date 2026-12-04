@@ -161,10 +161,14 @@ const NCE_BOOKS = [
   { name: '新概念英语 第2册', tag: 'nce2', file: 'nce-new-2.json' },
   { name: '新概念英语 第3册', tag: 'nce3', file: 'nce-new-3.json' },
   { name: '新概念英语 第4册', tag: 'nce4', file: 'nce-new-4.json' },
-  { name: '英语三级', tag: 'pets3', file: 'PETS_3.json' }
+  { name: '三级词汇', tag: 'pets3', file: 'PETS_3.json' }
 ];
-const CATEGORY_LIBS = ['考纲词库', '导入词库', '四级词汇', '六级词汇', 'IELTS', 'TOEFL', 'GRE'];
-const libraryNames = [...CATEGORY_LIBS, ...NCE_BOOKS.map(b => b.name)];
+// 下拉顺序：考纲 → 导入 → 三级 → 四级 → 六级 → IELTS → TOEFL → GRE → 新概念 1~4 册
+const CATEGORY_LIBS = ['考纲词库', '导入词库', '三级词汇', '四级词汇', '六级词汇', 'IELTS', 'TOEFL', 'GRE'];
+const libraryNames = [
+  ...CATEGORY_LIBS,
+  ...NCE_BOOKS.filter(b => b.tag !== 'pets3').map(b => b.name)
+];
 const filters = [{ id: 'all', name: '全部' }, { id: 'new', name: '未掌握' }, { id: 'known', name: '已掌握' }];
 const storageKey = 'gongkong_english_progress_v1';
 const DEVICE_KEY = 'gongkong_english_device_id';
@@ -220,7 +224,26 @@ const reviewState = ref(saved.reviewState || {});
 // 兼容旧的扁平 mastered / reviewState（首次使用时归入当前词库）。
 const masteredByLib = ref(saved.masteredByLib && typeof saved.masteredByLib === 'object' ? saved.masteredByLib : {});
 const reviewByLib = ref(saved.reviewByLib && typeof saved.reviewByLib === 'object' ? saved.reviewByLib : {});
+// 词库改名的兼容：早期叫「英语三级」，改名后把本机已选的词库与掌握/复习记录一起迁走，避免进度丢失
+const LIB_RENAME = { '英语三级': '三级词汇' };
+function migrateLibraryName() {
+  const next = LIB_RENAME[libraryName.value];
+  if (next) {
+    libraryName.value = next;
+    uni.setStorageSync('gongkong_english_library_name', next);
+  }
+  [masteredByLib.value, reviewByLib.value].forEach((box) => {
+    Object.keys(LIB_RENAME).forEach((oldName) => {
+      const newName = LIB_RENAME[oldName];
+      if (box[oldName] && !box[newName]) {
+        box[newName] = box[oldName];
+        delete box[oldName];
+      }
+    });
+  });
+}
 function normalizeLibRecords() {
+  migrateLibraryName();
   const cur = libraryName.value;
   if (!masteredByLib.value[cur]) masteredByLib.value[cur] = Array.isArray(mastered.value) ? [...mastered.value] : [];
   if (!reviewByLib.value[cur]) reviewByLib.value[cur] = { ...reviewState.value };
@@ -450,10 +473,10 @@ async function loadProgressFromServer() {
     else masteredByLib.value = { ...masteredByLib.value, [savedLib]: Array.isArray(p.mastered) ? p.mastered : [] };
     if (p.reviewByLib && typeof p.reviewByLib === 'object') reviewByLib.value = p.reviewByLib;
     else reviewByLib.value = { ...reviewByLib.value, [savedLib]: p.reviewState && typeof p.reviewState === 'object' ? p.reviewState : {} };
-    // 旧扁平字段同步一份，供兜底读取
+    // 旧扁平字段同步一份，供兜底读取（normalizeLibRecords 里可能发生词库改名，之后要重算一次）
+    normalizeLibRecords();
     mastered.value = masteredByLib.value[libraryName.value] || [];
     reviewState.value = reviewByLib.value[libraryName.value] || {};
-    normalizeLibRecords();
     // 后端记录的词库仅在本机未显式选择过时沿用；本机已存词库优先，避免回读把用户切好的词库改回去
     if (data.libraryName && libraryNames.includes(data.libraryName) && !uni.getStorageSync('gongkong_english_library_name')) {
       libraryName.value = data.libraryName;
