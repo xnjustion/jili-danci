@@ -1,6 +1,6 @@
 const https = require('https');
 const fs = require('fs');
-const dir = 'E:/工控助手/server/public/english/data';
+const dir = 'E:/叽里单词/server/public/english/data';
 const files = ['nce-new-1.json','nce-new-2.json','nce-new-3.json','nce-new-4.json'];
 function get(url, tries=4) {
   return new Promise((resolve, reject) => {

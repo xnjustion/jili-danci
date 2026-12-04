@@ -1,4 +1,4 @@
-const d = require('E:/工控助手/client/src/data/english/core.json');
+const d = require('E:/叽里单词/client/src/data/english/core.json');
 console.log('count', d.length);
 console.log('sample', JSON.stringify(d[0]));
 const tags = {};

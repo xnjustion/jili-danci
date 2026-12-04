@@ -1,7 +1,7 @@
 const fs = require('fs');
-const dir = 'E:/工控助手/server/public/english/data/';
+const dir = 'E:/叽里单词/server/public/english/data/';
 const dict = JSON.parse(fs.readFileSync(dir + 'dict.json', 'utf8'));
-const core = JSON.parse(fs.readFileSync('E:/工控助手/client/src/data/english/core.json', 'utf8'));
+const core = JSON.parse(fs.readFileSync('E:/叽里单词/client/src/data/english/core.json', 'utf8'));
 const tagStat = arr => {
   const t = {};
   arr.forEach(w => (w.g || []).forEach(x => t[x] = (t[x] || 0) + 1));

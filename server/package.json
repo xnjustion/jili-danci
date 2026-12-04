@@ -1,8 +1,8 @@
 {
-  "name": "gongkong-server",
+  "name": "jili-danci-server",
   "version": "1.0.0",
   "private": true,
-  "description": "工控助手 - 微信小程序后端服务（Express + MySQL）",
+  "description": "叽里单词 - 英语背词小程序后端（Express + MySQL）",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",

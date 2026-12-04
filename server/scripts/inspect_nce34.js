@@ -1,5 +1,5 @@
 const fs = require('fs');
-const dir = 'E:/工控助手/server/public/english/data/';
+const dir = 'E:/叽里单词/server/public/english/data/';
 for (const f of ['nce-new-1.json','nce-new-2.json','nce-new-3.json','nce-new-4.json']) {
   const arr = JSON.parse(fs.readFileSync(dir + f, 'utf8'));
   const noTrans = arr.filter(w => !w.trans || !w.trans.length).length;

@@ -13,8 +13,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const SRC_DIR = 'E:/工控助手/server/public/english/data';
-const OUT_DIR = 'E:/工控助手/server/public/english/data/nce';
+const SRC_DIR = 'E:/叽里单词/server/public/english/data';
+const OUT_DIR = 'E:/叽里单词/server/public/english/data/nce';
 
 const BOOKS = [
   { file: 'nce-new-1.json', tag: 'nce1', label: '新概念英语-1' },

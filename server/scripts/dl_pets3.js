@@ -4,7 +4,7 @@ const path = require('path');
 
 const BASE = 'https://files.typewords.cc/dicts/en/word/';
 const BOOKS = ['PETS_3.json', 'PETS3-2023.json'];
-const OUT_DIR = 'E:/工控助手/server/public/english/data';
+const OUT_DIR = 'E:/叽里单词/server/public/english/data';
 
 function fetchRetry(url, tries = 8) {
   return new Promise((resolve, reject) => {

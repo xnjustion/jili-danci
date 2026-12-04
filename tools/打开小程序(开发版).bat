@@ -2,7 +2,7 @@
 chcp 936 >nul
 setlocal
 
-set "DEV=E:\工控助手\client\dist\dev\mp-weixin"
+set "DEV=E:\叽里单词\client\dist\dev\mp-weixin"
 set "CLI=D:\Program Files (x86)\Tencent\微信web开发者工具\cli.bat"
 
 echo ============================================
