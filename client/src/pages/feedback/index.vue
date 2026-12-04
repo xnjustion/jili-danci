@@ -18,9 +18,7 @@
     </view>
 
     <view class="gk-card contact">
-      <view class="gk-section-title"><text class="title">也可以直接联系</text></view>
-      <text class="contact-text">{{ user.contact || '联系方式暂未配置' }}</text>
-    <text class="tip">提交的反馈仅用于产品改进，不会公开展示。</text>
+      <text class="tip">提交的反馈仅用于产品改进，不会公开展示。</text>
     </view>
   </view>
 </template>
@@ -102,11 +100,6 @@ async function submit() {
 
 .contact {
   margin-top: 24rpx;
-
-  .contact-text {
-    font-size: 27rpx;
-    color: #1f2430;
-  }
 
   .tip {
     display: block;

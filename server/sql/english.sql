@@ -72,6 +72,5 @@ CREATE TABLE IF NOT EXISTS `system_config` (
 INSERT INTO `system_config` (`config_key`, `config_value`, `remark`) VALUES
 ('notice',      '叽里单词已上线：考纲词库、每日词卡、生活场景对话与跟读练习全部免费使用。', '首页公告'),
 ('home_text',   '叽里单词 · 每日英语学习助手', '首页文案'),
-('contact',     '（请在这里填写你的联系方式）', '联系方式'),
 ('disclaimer',  '本小程序提供的单词释义、例句与学习数据仅供学习参考，请以权威词典和教材为准；学习记录默认保存在本机，登录账号后可同步。', '免责声明')
 ON DUPLICATE KEY UPDATE `config_value` = VALUES(`config_value`);

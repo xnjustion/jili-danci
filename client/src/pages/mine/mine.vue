@@ -39,10 +39,6 @@
 
     <view class="gk-card about">
       <view class="about-row">
-        <text class="about-label">联系方式</text>
-        <text class="about-value">{{ user.contact || '暂未配置' }}</text>
-      </view>
-      <view class="about-row">
         <text class="about-label">版本</text>
         <text class="about-value">v1.0.0</text>
       </view>

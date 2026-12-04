@@ -26,10 +26,6 @@
         <text class="row-label">技术栈</text>
         <text class="row-value">UniApp Vue3 + Express + MySQL</text>
       </view>
-      <view class="row">
-        <text class="row-label">联系方式</text>
-        <text class="row-value">{{ user.contact || '暂未配置' }}</text>
-      </view>
     </view>
 
     <view class="gk-card block">
@@ -44,10 +40,6 @@
 </template>
 
 <script setup>
-import { useUserStore } from '@/store/user';
-
-const user = useUserStore();
-
 const features = [
   { name: '分级词库', desc: '考纲、三级词汇、新概念分册等多套词表，可自由切换每日学习词库' },
   { name: '每日词卡', desc: '按遗忘节奏安排新词与复习，支持记一词自动抽下一词' },
